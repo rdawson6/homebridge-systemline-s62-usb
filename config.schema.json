@@ -1,0 +1,124 @@
+{
+    "pluginAlias": "SystemlineS62USB",
+    "pluginType": "platform",
+    "singular": true,
+    "headerDisplay": "Control the Systemline S6.2 multi-room audio system from HomeKit over a direct USB-to-RS232 serial cable. Each zone appears as a TV accessory with source selection and volume control.",
+    "footerDisplay": "Sources are defined by their S6.2 source number (1–6), zones by their zone number (1–8). No RS232 commands or Base64 encoding needed. Identify serial ports with <code>ls /dev/ttyUSB*</code> and consider udev symlinks for stable paths — see the README.",
+    "schema": {
+        "type": "object",
+        "properties": {
+            "name": {
+                "title": "Platform Name",
+                "type": "string",
+                "default": "Systemline S6.2"
+            },
+            "serial_port": {
+                "title": "Serial Port",
+                "type": "string",
+                "placeholder": "/dev/ttyUSB0",
+                "required": true,
+                "description": "USB serial device path connected to the S6.2 RS232 control port"
+            },
+            "baud_rate": {
+                "title": "Baud Rate",
+                "type": "integer",
+                "default": 9600,
+                "description": "S6.2 control port baud rate. 9600 unless your installation differs."
+            },
+            "maxVolume": {
+                "title": "Maximum Volume",
+                "type": "integer",
+                "default": 25,
+                "minimum": 1,
+                "maximum": 30,
+                "description": "Maps the 0–100% slider to 0–maxVolume on the amplifier (hardware max is 30). Lower values give finer control."
+            },
+            "sources": {
+                "title": "Sources",
+                "type": "array",
+                "items": {
+                    "title": "Source",
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "title": "Source Number",
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 6,
+                            "required": true,
+                            "description": "S6.2 source number (1–6)"
+                        },
+                        "name": {
+                            "title": "Source Name",
+                            "type": "string",
+                            "required": true,
+                            "placeholder": "Sky Q"
+                        }
+                    }
+                }
+            },
+            "zones": {
+                "title": "Zones",
+                "type": "array",
+                "items": {
+                    "title": "Zone",
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "title": "Zone Number",
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 8,
+                            "required": true,
+                            "description": "S6.2 zone number (1–8)"
+                        },
+                        "name": {
+                            "title": "Zone Name",
+                            "type": "string",
+                            "required": true,
+                            "placeholder": "Kitchen"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "layout": [
+        {
+            "type": "section",
+            "title": "Serial Connection",
+            "expandable": false,
+            "items": ["name", "serial_port", "baud_rate", "maxVolume"]
+        },
+        {
+            "type": "section",
+            "title": "Sources",
+            "description": "Define the sources connected to your S6.2 by source number and friendly name. Only list the ones you use.",
+            "expandable": true,
+            "expanded": true,
+            "items": [
+                {
+                    "key": "sources",
+                    "type": "array",
+                    "buttonText": "Add Source",
+                    "items": ["sources[].id", "sources[].name"]
+                }
+            ]
+        },
+        {
+            "type": "section",
+            "title": "Zones",
+            "description": "Define the zones you want to control by zone number and friendly name.",
+            "expandable": true,
+            "expanded": true,
+            "items": [
+                {
+                    "key": "zones",
+                    "type": "array",
+                    "buttonText": "Add Zone",
+                    "items": ["zones[].id", "zones[].name"]
+                }
+            ]
+        }
+    ]
+}

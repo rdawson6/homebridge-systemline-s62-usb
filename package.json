@@ -1,0 +1,50 @@
+{
+  "name": "homebridge-systemline-s62-usb",
+  "version": "1.0.0",
+  "displayName": "Systemline S6.2 USB",
+  "description": "Homebridge plugin for the Systemline S6.2 multi-room audio system over a direct USB-to-RS232 serial cable. Each zone appears as a TV accessory with source selection and volume control. No network-to-serial adapter required.",
+  "main": "index.js",
+  "scripts": {
+    "test": ""
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "systemline",
+    "s6.2",
+    "multiroom",
+    "multi-room",
+    "audio",
+    "rs232",
+    "usb",
+    "serial",
+    "volume",
+    "source",
+    "input"
+  ],
+  "author": {
+    "name": "Rich Dawson",
+    "url": "https://github.com/rdawson6"
+  },
+  "contributors": [
+    {
+      "name": "Kiro AI",
+      "url": "https://kiro.dev"
+    }
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0",
+    "homebridge": "^1.0.0 || ^2.0.0"
+  },
+  "dependencies": {
+    "serialport": "^12.0.0"
+  },
+  "homepage": "https://github.com/rdawson6/homebridge-systemline-s62-usb#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rdawson6/homebridge-systemline-s62-usb"
+  },
+  "bugs": {
+    "url": "https://github.com/rdawson6/homebridge-systemline-s62-usb/issues"
+  }
+}
