@@ -1,6 +1,6 @@
 {
   "name": "homebridge-systemline-s62-usb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Systemline S6.2 USB",
   "description": "Homebridge plugin for the Systemline S6.2 multi-room audio system over a direct USB-to-RS232 serial cable. Each zone appears as a TV accessory with source selection and volume control. No network-to-serial adapter required.",
   "main": "index.js",

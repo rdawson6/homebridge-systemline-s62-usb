@@ -379,6 +379,16 @@ S62USBPlatform.prototype._configureZoneAccessory = function(accessory, zoneId, z
   tvService.getCharacteristic(Characteristic.RemoteKey)
     .on("set", function(v, cb) { self._handleRemoteKey(zoneId, v, accessory, cb); });
 
+  // Remove cached input sources that are no longer in the config. Without this, a
+  // removed source stays in HomeKit and can share an Identifier with a new one.
+  var wantedSubtypes = this.sources.map(function(s) { return "input-" + s.id; });
+  accessory.services.filter(function(s) {
+    return s.UUID === Service.InputSource.UUID && wantedSubtypes.indexOf(s.subtype) < 0;
+  }).forEach(function(stale) {
+    self.log(zoneName + ": removing input '" + stale.displayName + "' (" + stale.subtype + "), no longer configured.");
+    tvService.removeLinkedService(stale);
+    accessory.removeService(stale);
+  });
   // Input sources
   for (var i = 0; i < this.sources.length; i++) {
     var source = this.sources[i];

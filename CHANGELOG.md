@@ -1,4 +1,8 @@
 # Changelog
+## [1.0.1] - 2026-11-19
+### Fixed
+- Input sources removed from the config are now deleted from each zone at startup. Previously the old input stayed in HomeKit and could share an Identifier with a newly added source, so the Home app showed duplicate inputs and hid the new one.
+
 
 ## [1.0.0] - 2026-08-13
 
